@@ -1,1 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOVÉ — Discover Your Movement</title>
+
+    <meta name="description" content="Discover dance classes, instructors, tutorials, events and dance fashion with MOVÉ.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo">MOVÉ<span>.</span></a>
+
+        <nav class="nav-links">
+
+            <a href="#classes">Discover</a>
+            <a href="#instructors">Instructors</a>
+            <a href="#programmes">Programmes</a>
+            <a href="#tutorials">Tutorials</a>
+            <a href="#merch">Merch</a>
+
+        </nav>
+
+        <div class="nav-actions">
+
+            <a href="#" class="nav-login">Log in</a>
+
+            <button class="start-button">
+                Start free <span>↗</span>
+            </button>
+
+        </div>
+
+        <button class="menu-toggle" aria-label="Open navigation">
+            ☰
+        </button>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <video class="hero-video" autoplay muted loop playsinline poster="assets/images/hero-poster.jpg">
+
+            <source src="assets/videos/dance-hero.mp4" type="video/mp4">
+
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+
+            <span class="hero-label">
+                THE HOME OF MOVEMENT
+            </span>
+
+            <h1>
+                Find your rhythm.<br>
+                <span>Own your movement.</span>
+            </h1>
+
+            <p>
+                Discover dance classes, connect with incredible
+                instructors and explore a community built around movement.
+            </p>
+
+            <div class="hero-actions">
+
+                <button class="hero-explore">
+                    Explore classes <span>↗</span>
+                </button>
+
+                <button class="hero-slide" id="slide-start">
+
+                    <span class="slide-arrow">→</span>
+
+                    <span>Slide to get started</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="hero-bottom">
+
+            <span>MOVE WITH PURPOSE.</span>
+
+            <span>SCROLL TO EXPLORE ↓</span>
+
+        </div>
+
+    </section>
+
+
+    <!-- DANCE CATEGORIES -->
+
+    <section class="categories section-padding" id="classes">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">EXPLORE MOVEMENT</span>
+
+                <h2>Find your <span>dance style.</span></h2>
+
+                <p>
+                    From your first steps to your next big performance,
+                    find a style that moves you.
+                </p>
+            </div>
+
+            <a href="#" class="view-all">
+                View all styles ↗
+            </a>
+
+        </div>
+
+        <div class="category-carousel">
+
+            <article class="category-card">
+                <img src="assets/images/afrobeats.jpg" alt="Afrobeats dancers">
+                <div class="category-info">
+                    <h3>Afrobeats</h3>
+                    <span>Explore style ↗</span>
+                </div>
+            </article>
+
+            <article class="category-card">
+                <img src="assets/images/hiphop.jpg" alt="Hip-hop dancers">
+                <div class="category-info">
+                    <h3>Hip-Hop</h3>
+                    <span>Explore style ↗</span>
+                </div>
+            </article>
+
+            <article class="category-card">
+                <img src="assets/images/ballet.jpg" alt="Ballet dancer">
+                <div class="category-info">
+                    <h3>Ballet</h3>
+                    <span>Explore style ↗</span>
+                </div>
+            </article>
+
+            <article class="category-card">
+                <img src="assets/images/contemporary.jpg" alt="Contemporary dance">
+                <div class="category-info">
+                    <h3>Contemporary</h3>
+                    <span>Explore style ↗</span>
+                </div>
+            </article>
+
+            <article class="category-card">
+                <img src="assets/images/salsa.jpg" alt="Salsa dancers">
+                <div class="category-info">
+                    <h3>Salsa</h3>
+                    <span>Explore style ↗</span>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED CLASSES -->
+
+    <section class="featured-classes section-padding">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">CURATED FOR YOU</span>
+
+                <h2>Classes worth <span>moving for.</span></h2>
+
+                <p>
+                    Discover exciting dance experiences
+                    happening around you.
+                </p>
+            </div>
+
+            <a href="#" class="view-all">View all classes ↗</a>
+
+        </div>
+
+        <div class="classes-grid">
+
+            <article class="class-card">
+                <img src="assets/images/class-1.jpg" alt="Dance class">
+                <div class="class-details">
+                    <span>AFROBEATS · BEGINNER</span>
+                    <h3>Afrobeats Foundations</h3>
+                    <p>With Instructor Name</p>
+                    <div class="class-bottom">
+                        <strong>₦15,000</strong>
+                        <a href="#">View class ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="class-card">
+                <img src="assets/images/class-2.jpg" alt="Hip-hop class">
+                <div class="class-details">
+                    <span>HIP-HOP · INTERMEDIATE</span>
+                    <h3>Urban Movement</h3>
+                    <p>With Instructor Name</p>
+                    <div class="class-bottom">
+                        <strong>₦20,000</strong>
+                        <a href="#">View class ↗</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="class-card">
+                <img src="assets/images/class-3.jpg" alt="Contemporary class">
+                <div class="class-details">
+                    <span>CONTEMPORARY · ALL LEVELS</span>
+                    <h3>Movement & Expression</h3>
+                    <p>With Instructor Name</p>
+                    <div class="class-bottom">
+                        <strong>₦18,000</strong>
+                        <a href="#">View class ↗</a>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- INSTRUCTORS -->
+
+    <section class="instructors section-padding" id="instructors">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">MEET THE CREATORS</span>
+
+                <h2>Learn from the <span>best.</span></h2>
+
+                <p>
+                    Meet talented instructors who inspire
+                    confidence through movement.
+                </p>
+            </div>
+
+            <a href="#" class="view-all">Meet all instructors ↗</a>
+
+        </div>
+
+        <div class="instructor-grid">
+
+            <article class="instructor-card">
+                <img src="assets/images/instructor-1.jpg" alt="Dance instructor">
+                <h3>Instructor Name</h3>
+                <p>Afrobeats · Hip-Hop</p>
+            </article>
+
+            <article class="instructor-card">
+                <img src="assets/images/instructor-2.jpg" alt="Dance instructor">
+                <h3>Instructor Name</h3>
+                <p>Contemporary · Ballet</p>
+            </article>
+
+            <article class="instructor-card">
+                <img src="assets/images/instructor-3.jpg" alt="Dance instructor">
+                <h3>Instructor Name</h3>
+                <p>Dancehall · Urban</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- BUSINESS MANAGEMENT -->
+
+    <section class="business-section section-padding">
+
+        <div class="business-content">
+
+            <span class="eyebrow">FOR DANCE PROFESSIONALS</span>
+
+            <h2>
+                Everything your dance business needs.
+                <span>One platform.</span>
+            </h2>
+
+            <p>
+                Manage your classes, programmes, events and merchandise
+                from one place. Spend less time managing operations
+                and more time growing your dance community.
+            </p>
+
+            <a href="#" class="business-button">
+                Grow with MOVÉ ↗
+            </a>
+
+        </div>
+
+        <div class="business-features">
+
+            <div class="feature-box">
+                <span>01</span>
+                <h3>Manage Classes</h3>
+                <p>Organise classes, bookings and schedules.</p>
+            </div>
+
+            <div class="feature-box">
+                <span>02</span>
+                <h3>Sell Programmes</h3>
+                <p>Manage workshops and dance programmes.</p>
+            </div>
+
+            <div class="feature-box">
+                <span>03</span>
+                <h3>Grow Your Community</h3>
+                <p>Connect with dancers and new audiences.</p>
+            </div>
+
+            <div class="feature-box">
+                <span>04</span>
+                <h3>Sell Merchandise</h3>
+                <p>Showcase and sell your dance products.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DANCE PROGRAMMES -->
+
+    <section class="programmes section-padding" id="programmes">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">GO BEYOND THE BASICS</span>
+
+                <h2>Make your next move <span>count.</span></h2>
+
+                <p>
+                    Structured dance experiences designed
+                    to help you grow.
+                </p>
+            </div>
+
+            <a href="#" class="view-all">Explore programmes ↗</a>
+
+        </div>
+
+        <div class="programme-grid">
+
+            <article class="programme-card">
+                <img src="assets/images/programme-1.jpg" alt="Dance workshop">
+                <div>
+                    <span>WORKSHOP</span>
+                    <h3>Dance Beyond Limits</h3>
+                    <a href="#">Discover programme ↗</a>
+                </div>
+            </article>
+
+            <article class="programme-card">
+                <img src="assets/images/programme-2.jpg" alt="Dance training">
+                <div>
+                    <span>TRAINING</span>
+                    <h3>Master Your Movement</h3>
+                    <a href="#">Discover programme ↗</a>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENTS -->
+
+    <section class="events section-padding">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">WHAT'S HAPPENING</span>
+
+                <h2>Movement brings us <span>together.</span></h2>
+
+                <p>
+                    Find dance events, showcases and experiences.
+                </p>
+            </div>
+
+            <a href="#" class="view-all">View all events ↗</a>
+
+        </div>
+
+        <div class="events-grid">
+
+            <article class="event-card">
+                <img src="assets/images/event-1.jpg" alt="Dance event">
+                <div>
+                    <span>UPCOMING EVENT</span>
+                    <h3>The Movement Experience</h3>
+                    <p>Location · Event Date</p>
+                </div>
+            </article>
+
+            <article class="event-card">
+                <img src="assets/images/event-2.jpg" alt="Dance showcase">
+                <div>
+                    <span>DANCE SHOWCASE</span>
+                    <h3>Rhythm & Culture</h3>
+                    <p>Location · Event Date</p>
+                </div>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- TUTORIALS -->
+
+    <section class="tutorials section-padding" id="tutorials">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">LEARN AT YOUR PACE</span>
+
+                <h2>Your next move starts <span>here.</span></h2>
+
+                <p>
+                    Learn new techniques and improve your
+                    dance skills from anywhere.
+                </p>
+            </div>
+
+            <a href="#" class="view-all">Explore tutorials ↗</a>
+
+        </div>
+
+        <div class="tutorial-grid">
+
+            <article class="tutorial-card">
+                <img src="assets/images/tutorial-1.jpg" alt="Dance tutorial">
+                <span>BEGINNER</span>
+                <h3>Afrobeats for Beginners</h3>
+            </article>
+
+            <article class="tutorial-card">
+                <img src="assets/images/tutorial-2.jpg" alt="Dance tutorial">
+                <span>INTERMEDIATE</span>
+                <h3>Master Your Footwork</h3>
+            </article>
+
+            <article class="tutorial-card">
+                <img src="assets/images/tutorial-3.jpg" alt="Dance tutorial">
+                <span>ALL LEVELS</span>
+                <h3>Find Your Own Style</h3>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- MERCH -->
+
+    <section class="merch section-padding" id="merch">
+
+        <div class="merch-heading">
+
+            <div>
+                <span class="eyebrow">MOVE IN STYLE</span>
+
+                <h2>Wear your <span>movement.</span></h2>
+
+                <p>
+                    Discover clothing and accessories
+                    made for people who live and breathe dance.
+                </p>
+            </div>
+
+            <a href="#" class="view-all">Shop all merch ↗</a>
+
+        </div>
+
+        <div class="merch-grid">
+
+            <article class="merch-card">
+                <img src="assets/images/merch-1.jpg" alt="Dance clothing">
+                <h3>Movement Collection</h3>
+                <p>Explore the collection ↗</p>
+            </article>
+
+            <article class="merch-card">
+                <img src="assets/images/merch-2.jpg" alt="Dance apparel">
+                <h3>Everyday Essentials</h3>
+                <p>Explore the collection ↗</p>
+            </article>
+
+            <article class="merch-card">
+                <img src="assets/images/merch-3.jpg" alt="Dance accessories">
+                <h3>Dance Accessories</h3>
+                <p>Explore the collection ↗</p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- END OF PRESENTATION SCOPE -->
+
+
+    <!-- SLIDE TO START / WELCOME SCREEN -->
+
+    <div class="welcome-overlay" id="welcome-screen">
+
+        <button class="welcome-close" id="close-welcome">
+            ✕
+        </button>
+
+        <div class="welcome-content">
+
+            <a href="#" class="logo">MOVÉ<span>.</span></a>
+
+            <h2>Welcome to MOVÉ</h2>
+
+            <p>Log in or sign up below.</p>
+
+            <div class="auth-fields">
+
+                <label>Email</label>
+                <input type="email" placeholder="Enter your email address">
+
+                <label>Password</label>
+                <input type="password" placeholder="Enter your password">
+
+                <button class="auth-button">Continue</button>
+
+            </div>
+
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <button class="google-button">
+                Continue with Google
+            </button>
+
+            <p class="auth-footer">
+                Already have an account?
+                <a href="#">Log in</a>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <a href="#" class="logo">MOVÉ<span>.</span></a>
+
+        <p>Discover. Move. Express.</p>
+
+        <span>© 2026 MOVÉ. All rights reserved.</span>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
