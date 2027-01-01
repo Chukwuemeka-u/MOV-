@@ -1189,8 +1189,6 @@ function renderReminders() {
 }
 
 
-/* BROWSER NOTIFICATIONS */
-
 // ==========================================
 // BROWSER NOTIFICATIONS
 // ==========================================
