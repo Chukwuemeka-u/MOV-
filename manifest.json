@@ -8,8 +8,6 @@
   "orientation": "portrait",
   "background_color": "#F7F6F1",
   "theme_color": "#665E39"
-
-  ,
 "icons": [
   {
     "src": "./apple-touch-icon.png",
