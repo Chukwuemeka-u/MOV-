@@ -1235,6 +1235,8 @@ async function enableNotifications() {
               icon: "./taskflow-app-icon.png"
             });
             showMessage("Notifications enabled!");
+           document.getElementById("enable-notifications").textContent = "Disable Notifications";
+         document.getElementById("settings-notifications").textContent = "Disable Notifications";
         } else {
             showMessage("Notification permission was not granted.");
         }
@@ -1363,6 +1365,10 @@ async function checkReminders() {
 
 // Register when the page loads
 registerTaskFlowServiceWorker();
+if ("Notification" in window && Notification.permission === "granted") {
+    document.getElementById("enable-notifications").textContent = "Disable Notifications";
+    document.getElementById("settings-notifications").textContent = "Disable Notifications";
+}
 
 
 /* =====================================================
