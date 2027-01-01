@@ -1234,7 +1234,7 @@ async function enableNotifications() {
             await registration.showNotification("TaskFlow 2.0", {
                 body: "Your reminders are ready.",
                 tag: "taskflow-welcome",
-                icon: "./icon-192.png"
+              icon: "./taskflow-app-icon.png"
             });
             showMessage("Notifications enabled!");
         } else {
@@ -1275,7 +1275,7 @@ function checkReminders() {
                     {
                         body: reminder.title,
                         tag: key,
-                        icon: "./icon-192.png"
+                        icon: "./taskflow-app-icon.png"
                     }
                 );
             }
