@@ -1250,54 +1250,119 @@ document.getElementById("enable-notifications")
     ?.addEventListener("click", enableNotifications);
 document.getElementById("settings-notifications")
     ?.addEventListener("click", enableNotifications);
-// Check reminders
-function checkReminders() {
+
+// Check task deadlines and reminders
+async function checkReminders() {
     if (
         !("Notification" in window) ||
         Notification.permission !== "granted"
     ) {
         return;
     }
+
+    if (!taskFlowRegistration) {
+        taskFlowRegistration = await registerTaskFlowServiceWorker();
+    }
+
+    if (!taskFlowRegistration) return;
+
     const now = new Date();
-    reminders.forEach(reminder => {
+
+    // TASK NOTIFICATIONS
+    tasks.forEach(async task => {
+        if (
+            task.completed ||
+            task.archived ||
+            !task.date ||
+            !task.time
+        ) {
+            return;
+        }
+
+        const dueDate = new Date(`${task.date}T${task.time}:00`);
+        const reminderTime = new Date(dueDate.getTime() - 15 * 60 * 1000);
+
+        const earlyKey = `task_${task.id}_15min`;
+        const dueKey = `task_${task.id}_due`;
+
+        // 15-minute warning
+        if (
+            now >= reminderTime &&
+            now < dueDate &&
+            !notified.includes(earlyKey)
+        ) {
+            await taskFlowRegistration.showNotification(
+                "Task Due in 15 Minutes",
+                {
+                    body: task.title,
+                    tag: earlyKey,
+                    icon: "./taskflow-app-icon.png"
+                }
+            );
+
+            notified.push(earlyKey);
+            saveData(STORAGE_KEYS.notified, notified);
+        }
+
+        // Due-time notification
+        if (
+            now >= dueDate &&
+            !notified.includes(dueKey)
+        ) {
+            await taskFlowRegistration.showNotification(
+                "Task Due Now",
+                {
+                    body: task.title,
+                    tag: dueKey,
+                    icon: "./taskflow-app-icon.png"
+                }
+            );
+
+            notified.push(dueKey);
+            saveData(STORAGE_KEYS.notified, notified);
+        }
+    });
+
+    // EXISTING REMINDER NOTIFICATIONS
+    reminders.forEach(async reminder => {
         if (reminder.completed) return;
+
         const [hours, minutes] = reminder.time.split(":");
         const reminderDate = new Date(reminder.date + "T00:00:00");
+
         reminderDate.setHours(Number(hours), Number(minutes), 0, 0);
+
         const key = `${reminder.id}_${getLocalDate(reminderDate)}`;
-        if (
-            now >= reminderDate &&
-            !notified.includes(key)
-        ) {
-            if (taskFlowRegistration) {
-                taskFlowRegistration.showNotification(
-                    "TaskFlow Reminder",
-                    {
-                        body: reminder.title,
-                        tag: key,
-                        icon: "./taskflow-app-icon.png"
-                    }
-                );
-            }
+
+        if (now >= reminderDate && !notified.includes(key)) {
+            await taskFlowRegistration.showNotification(
+                "TaskFlow Reminder",
+                {
+                    body: reminder.title,
+                    tag: key,
+                    icon: "./taskflow-app-icon.png"
+                }
+            );
+
             notified.push(key);
             saveData(STORAGE_KEYS.notified, notified);
+
             if (reminder.repeat === "daily") {
-                const next = new Date(reminderDate);
-                next.setDate(next.getDate() + 1);
-                reminder.date = getLocalDate(next);
+                reminderDate.setDate(reminderDate.getDate() + 1);
+                reminder.date = getLocalDate(reminderDate);
             } else if (reminder.repeat === "weekly") {
-                const next = new Date(reminderDate);
-                next.setDate(next.getDate() + 7);
-                reminder.date = getLocalDate(next);
+                reminderDate.setDate(reminderDate.getDate() + 7);
+                reminder.date = getLocalDate(reminderDate);
             } else if (reminder.repeat === "monthly") {
-                const next = new Date(reminderDate);
-                next.setMonth(next.getMonth() + 1);
-                reminder.date = getLocalDate(next);
+                reminderDate.setMonth(reminderDate.getMonth() + 1);
+                reminder.date = getLocalDate(reminderDate);
             }
         }
     });
+
     saveData(STORAGE_KEYS.reminders, reminders);
 }
+
 // Register when the page loads
 registerTaskFlowServiceWorker();
 
