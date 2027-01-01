@@ -8,4 +8,18 @@
   "orientation": "portrait",
   "background_color": "#F7F6F1",
   "theme_color": "#665E39"
+
+  ,
+"icons": [
+  {
+    "src": "./apple-touch-icon.png",
+    "sizes": "180x180",
+    "type": "image/png"
+  },
+  {
+    "src": "./taskflow-app-icon.png",
+    "sizes": "512x512",
+    "type": "image/png"
+  }
+]
 }
