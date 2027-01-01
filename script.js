@@ -1191,130 +1191,115 @@ function renderReminders() {
 
 /* BROWSER NOTIFICATIONS */
 
-async function enableNotifications() {
-
-    if (!("Notification" in window)) {
-
-        showMessage("Your browser does not support notifications.");
-
-        return;
-
+// ==========================================
+// BROWSER NOTIFICATIONS
+// ==========================================
+let taskFlowRegistration = null;
+// Register service worker
+async function registerTaskFlowServiceWorker() {
+    if (!("serviceWorker" in navigator)) {
+        console.warn("Service Workers are not supported.");
+        return null;
     }
-
     try {
-
-        const permission = await Notification.requestPermission();
-
-        if (permission === "granted") {
-
-            showMessage("Notifications enabled!");
-
-            new Notification("TaskFlow 2.0", {
-                body: "Your reminders are ready.",
-                icon: ""
-            });
-
-        } else {
-
-            showMessage("Notification permission was not granted.");
-
-        }
-
+        taskFlowRegistration = await navigator.serviceWorker.register(
+            "./service-worker.js"
+        );
+        await navigator.serviceWorker.ready;
+        console.log("TaskFlow Service Worker registered.");
+        return taskFlowRegistration;
     } catch (error) {
-
-        console.error(error);
-
-        showMessage("Unable to enable notifications.");
-
+        console.error("Service Worker registration failed:", error);
+        return null;
     }
-
 }
-
-
-document.getElementById("enable-notifications").addEventListener(
-    "click",
-    enableNotifications
-);
-
-document.getElementById("settings-notifications").addEventListener(
-    "click",
-    enableNotifications
-);
-
-
+// Enable notifications
+async function enableNotifications() {
+    if (!("Notification" in window)) {
+        showMessage("Your browser does not support notifications.");
+        return;
+    }
+    if (!window.isSecureContext) {
+        showMessage("Notifications require a secure connection.");
+        return;
+    }
+    try {
+        const registration = await registerTaskFlowServiceWorker();
+        if (!registration) {
+            showMessage("Unable to set up notifications.");
+            return;
+        }
+        const permission = await Notification.requestPermission();
+        if (permission === "granted") {
+            await registration.showNotification("TaskFlow 2.0", {
+                body: "Your reminders are ready.",
+                tag: "taskflow-welcome",
+                icon: "./icon-192.png"
+            });
+            showMessage("Notifications enabled!");
+        } else {
+            showMessage("Notification permission was not granted.");
+        }
+    } catch (error) {
+        console.error("Notification error:", error);
+        showMessage("Unable to enable notifications.");
+    }
+}
+// Notification buttons
+document.getElementById("enable-notifications")
+    ?.addEventListener("click", enableNotifications);
+document.getElementById("settings-notifications")
+    ?.addEventListener("click", enableNotifications);
+// Check reminders
 function checkReminders() {
-
     if (
         !("Notification" in window) ||
         Notification.permission !== "granted"
     ) {
         return;
     }
-
     const now = new Date();
-
     reminders.forEach(reminder => {
-
         if (reminder.completed) return;
-
         const [hours, minutes] = reminder.time.split(":");
-
         const reminderDate = new Date(reminder.date + "T00:00:00");
-
         reminderDate.setHours(Number(hours), Number(minutes), 0, 0);
-
         const key = `${reminder.id}_${getLocalDate(reminderDate)}`;
-
         if (
             now >= reminderDate &&
             !notified.includes(key)
         ) {
-
-            new Notification("TaskFlow Reminder", {
-                body: reminder.title
-            });
-
+            if (taskFlowRegistration) {
+                taskFlowRegistration.showNotification(
+                    "TaskFlow Reminder",
+                    {
+                        body: reminder.title,
+                        tag: key,
+                        icon: "./icon-192.png"
+                    }
+                );
+            }
             notified.push(key);
-
             saveData(STORAGE_KEYS.notified, notified);
-
             if (reminder.repeat === "daily") {
-
                 const next = new Date(reminderDate);
-
                 next.setDate(next.getDate() + 1);
-
                 reminder.date = getLocalDate(next);
-
-            }
-
-            if (reminder.repeat === "weekly") {
-
+            } else if (reminder.repeat === "weekly") {
                 const next = new Date(reminderDate);
-
                 next.setDate(next.getDate() + 7);
-
                 reminder.date = getLocalDate(next);
-
-            }
-
-            if (reminder.repeat === "monthly") {
-
+            } else if (reminder.repeat === "monthly") {
                 const next = new Date(reminderDate);
-
                 next.setMonth(next.getMonth() + 1);
-
                 reminder.date = getLocalDate(next);
-
             }
-
         }
-
     });
-
     saveData(STORAGE_KEYS.reminders, reminders);
-
 }
+// Register when the page loads
+registerTaskFlowServiceWorker();
 
 
 /* =====================================================
