@@ -1,0 +1,11 @@
+{
+  "name": "TaskFlow 2.0",
+  "short_name": "TaskFlow",
+  "description": "Your personal productivity and task management app.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F6F1",
+  "theme_color": "#665E39"
+}
