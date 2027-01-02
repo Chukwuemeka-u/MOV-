@@ -1862,17 +1862,28 @@ function deleteProject(id) {
 function renderProjects() {
 
     const container = document.getElementById("projects-grid");
+   const workspaceContainer = document.getElementById("workspace-projects");
 
     if (!projects.length) {
 
-        container.innerHTML = `
-            <div class="empty-state">
+       
+    container.innerHTML = `
+      <div class="empty-state">
                 <i class="fa-solid fa-folder-open"></i>
                 <h3>No projects yet</h3>
                 <p>Create your first personal project.</p>
             </div>
         `;
-
+       if (workspaceContainer) {
+    workspaceContainer.innerHTML = `
+        <div class="empty-state">
+            <p>No projects yet.</p>
+            <button onclick="navigateToPage('projects')">
+                Create a project
+            </button>
+        </div>
+    `;
+}
         return;
 
     }
@@ -1905,6 +1916,19 @@ function renderProjects() {
         </div>
 
     `).join("");
+
+       if (workspaceContainer) {
+        workspaceContainer.innerHTML = projects.map(project => `
+            <div class="project-card"
+                 onclick="navigateToPage('projects')"
+                 style="cursor:pointer;">
+
+                <h3>${escapeHTML(project.name)}</h3>
+                <p>${escapeHTML(project.description)}</p>
+
+            </div>
+        `).join("");
+    }
 
 }
 
