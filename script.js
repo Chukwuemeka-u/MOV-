@@ -2469,3 +2469,21 @@ function renderWorkspaceOverview() {
         </div>
     `;
 }
+
+// ==========================================
+// TASKFLOW LOADING SCREEN
+// ==========================================
+
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+
+        const loadingScreen = document.getElementById("loading-screen");
+
+        if (loadingScreen) {
+            loadingScreen.classList.add("hidden");
+        }
+
+    }, 500);
+
+});
