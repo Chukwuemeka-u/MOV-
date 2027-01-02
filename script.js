@@ -1193,6 +1193,9 @@ function renderReminders() {
 // BROWSER NOTIFICATIONS
 // ==========================================
 let taskFlowRegistration = null;
+let notificationsEnabled =
+    localStorage.getItem("taskflow_notifications_enabled") === "true";
+
 // Register service worker
 async function registerTaskFlowServiceWorker() {
     if (!("serviceWorker" in navigator)) {
@@ -1212,39 +1215,65 @@ async function registerTaskFlowServiceWorker() {
     }
 }
 // Enable notifications
-async function enableNotifications() {
+async function toggleNotifications() {
+    if (notificationsEnabled) {
+        notificationsEnabled = false;
+
+        localStorage.setItem(
+            "taskflow_notifications_enabled",
+            "false"
+        );
+
+        updateNotificationButtons();
+        showMessage("Notifications disabled.");
+        return;
+    }
+
     if (!("Notification" in window)) {
         showMessage("Your browser does not support notifications.");
         return;
     }
+
     if (!window.isSecureContext) {
         showMessage("Notifications require a secure connection.");
         return;
     }
-    try {
-        const registration = await registerTaskFlowServiceWorker();
-        if (!registration) {
-            showMessage("Unable to set up notifications.");
-            return;
-        }
-        const permission = await Notification.requestPermission();
-        if (permission === "granted") {
-            await registration.showNotification("TaskFlow 2.0", {
-                body: "Your reminders are ready.",
-                tag: "taskflow-welcome",
-              icon: "./taskflow-app-icon.png"
-            });
-            showMessage("Notifications enabled!");
-           document.getElementById("enable-notifications").textContent = "Disable Notifications";
-         document.getElementById("settings-notifications").textContent = "Disable Notifications";
-        } else {
-            showMessage("Notification permission was not granted.");
-        }
-    } catch (error) {
-        console.error("Notification error:", error);
-        showMessage("Unable to enable notifications.");
+
+    const registration = await registerTaskFlowServiceWorker();
+
+    if (!registration) {
+        showMessage("Unable to set up notifications.");
+        return;
     }
+
+    let permission = Notification.permission;
+
+    if (permission === "default") {
+        permission = await Notification.requestPermission();
+    }
+
+    if (permission !== "granted") {
+        showMessage("Notification permission was not granted.");
+        return;
+    }
+
+    notificationsEnabled = true;
+
+    localStorage.setItem(
+        "taskflow_notifications_enabled",
+        "true"
+    );
+
+    await registration.showNotification("TaskFlow 2.0", {
+        body: "Your notifications are enabled.",
+        tag: "taskflow-welcome",
+        icon: "./taskflow-app-icon.png"
+    });
+
+    updateNotificationButtons();
+    showMessage("Notifications enabled!");
 }
+
 // Notification buttons
 document.getElementById("enable-notifications")
     ?.addEventListener("click", enableNotifications);
