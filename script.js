@@ -2340,6 +2340,8 @@ function refreshAll() {
 
     renderProjects();
 
+   renderWorkspaceOverview();
+
     renderArchive();
 
 }
@@ -2418,3 +2420,52 @@ function initialiseTaskFlow() {
 /* START APPLICATION */
 
 document.addEventListener("DOMContentLoaded", initialiseTaskFlow);
+
+// ==========================================
+// WORKSPACE PRODUCTIVITY OVERVIEW
+// ==========================================
+
+function renderWorkspaceOverview() {
+
+    const container = document.getElementById("workspace-overview");
+
+    if (!container) return;
+
+    const activeTasks = tasks.filter(task => !task.archived);
+
+    const total = activeTasks.length;
+
+    const completed = activeTasks.filter(task => task.completed).length;
+
+    const pending = total - completed;
+
+    const percentage = total
+        ? Math.round((completed / total) * 100)
+        : 0;
+
+    container.innerHTML = `
+        <div class="workspace-stat">
+            <h3>${total}</h3>
+            <p>Total Tasks</p>
+        </div>
+
+        <div class="workspace-stat">
+            <h3>${completed}</h3>
+            <p>Completed Tasks</p>
+        </div>
+
+        <div class="workspace-stat">
+            <h3>${pending}</h3>
+            <p>Pending Tasks</p>
+        </div>
+
+        <div class="workspace-stat">
+            <h3>${percentage}%</h3>
+            <p>Completion Rate</p>
+        </div>
+
+        <div class="goal-progress">
+            <div style="width: ${percentage}%"></div>
+        </div>
+    `;
+}
