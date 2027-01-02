@@ -1742,6 +1742,7 @@ function renderGoals() {
         renderGoalCards("weekly");
 
     const container = document.getElementById("goals-grid");
+   const workspaceContainer = document.getElementById("workspace-goals");
 
     if (!goals.length) {
 
@@ -1752,6 +1753,17 @@ function renderGoals() {
                 <p>Start setting goals for yourself.</p>
             </div>
         `;
+
+       if (workspaceContainer) {
+    workspaceContainer.innerHTML = `
+        <div class="empty-state">
+            <p>No goals created yet.</p>
+            <button onclick="navigateToPage('goals')">
+                Create a goal
+            </button>
+        </div>
+    `;
+}
 
         return;
 
@@ -1796,6 +1808,34 @@ function renderGoals() {
         `;
 
     }).join("");
+
+   if (workspaceContainer) {
+    workspaceContainer.innerHTML = goals.map(goal => {
+
+        const percentage = Math.round(
+            (goal.progress / goal.target) * 100
+        );
+
+        return `
+            <div class="goal-card"
+                 onclick="navigateToPage('goals')"
+                 style="cursor:pointer;">
+
+                <h3>${escapeHTML(goal.title)}</h3>
+
+                <p>${escapeHTML(goal.type)} goal</p>
+
+                <div class="goal-progress">
+                    <div style="width:${percentage}%"></div>
+                </div>
+
+                <p>${goal.progress} of ${goal.target} completed</p>
+
+            </div>
+        `;
+
+    }).join("");
+}
 
 }
 
