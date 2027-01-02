@@ -1502,6 +1502,8 @@ document.getElementById("note-form").addEventListener("submit", event => {
 function renderNotes() {
 
     const container = document.getElementById("notes-grid");
+   const workspaceContainer = document.getElementById("workspace-notes");
+                                             
 
     const search = document.getElementById("note-search").value.toLowerCase();
 
@@ -1519,6 +1521,17 @@ function renderNotes() {
                 <p>Create a note to get started.</p>
             </div>
         `;
+
+       if (workspaceContainer) {
+    workspaceContainer.innerHTML = `
+        <div class="empty-state">
+            <p>No notes yet.</p>
+            <button onclick="navigateToPage('notes')">
+                Create a note
+            </button>
+        </div>
+    `;
+}
 
         return;
 
@@ -1547,6 +1560,20 @@ function renderNotes() {
         </div>
 
     `).join("");
+
+   if (workspaceContainer) {
+    workspaceContainer.innerHTML = notes.slice(0, 3).map(note => `
+        <div class="note-card"
+             onclick="navigateToPage('notes')"
+             style="cursor:pointer;">
+
+            <h3>${escapeHTML(note.title)}</h3>
+
+            <p>${escapeHTML(note.content.substring(0, 100))}</p>
+
+        </div>
+    `).join("");
+}
 
 }
 
