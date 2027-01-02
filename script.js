@@ -836,7 +836,7 @@ function generateCalendar(containerId, date, monthLabelId) {
 
     const month = date.getMonth();
 
-    const firstDay = new Date(year, month, 1).getDay();
+    const firstDay = (new Date(year, month, 1).getDay() + 6) % 7;
 
     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
