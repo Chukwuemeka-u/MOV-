@@ -224,6 +224,20 @@ navigationLinks.forEach(link => {
 
 });
 
+document.addEventListener("click", event => {
+
+    const workspaceLink = event.target.closest(
+        '[data-page="workspace"]'
+    );
+
+    if (!workspaceLink) return;
+
+    event.preventDefault();
+
+    navigateToPage("workspace");
+
+});
+
 
 /* =====================================================
    4. MOBILE SIDEBAR
