@@ -1292,11 +1292,12 @@ document.getElementById("settings-notifications")
 // Check task deadlines and reminders
 async function checkReminders() {
     if (
-        !("Notification" in window) ||
-        Notification.permission !== "granted"
-    ) {
-        return;
-    }
+    !notificationsEnabled ||
+    !("Notification" in window) ||
+    Notification.permission !== "granted"
+) {
+    return;
+}
 
     if (!taskFlowRegistration) {
         taskFlowRegistration = await registerTaskFlowServiceWorker();
@@ -2244,6 +2245,7 @@ function refreshAll() {
 ===================================================== */
 
 function initialiseTaskFlow() {
+   updateNotificationButtons();
 
     // Restore theme
 
