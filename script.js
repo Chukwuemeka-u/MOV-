@@ -1273,12 +1273,21 @@ async function toggleNotifications() {
     updateNotificationButtons();
     showMessage("Notifications enabled!");
 }
+function updateNotificationButtons() {
+    const buttonText = notificationsEnabled
+        ? "Disable Notifications"
+        : "Enable Notifications";
+
+    document.getElementById("enable-notifications").textContent = buttonText;
+    document.getElementById("settings-notifications").textContent = buttonText;
+}
 
 // Notification buttons
 document.getElementById("enable-notifications")
-    ?.addEventListener("click", enableNotifications);
+    ?.addEventListener("click", toggleNotifications);
+
 document.getElementById("settings-notifications")
-    ?.addEventListener("click", enableNotifications);
+    ?.addEventListener("click", toggleNotifications);
 
 // Check task deadlines and reminders
 async function checkReminders() {
